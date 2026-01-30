@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="ranger.jpg" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Range</title>
+  </head>
+  <body>
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="head">
+        <div class="one-side">
+          <p class="burger">=</p>
+          <div class="swim-main">
+            <h2>x</h2>
+            <h3>Collections</h3>
+            <h3>Men</h3>
+            <h3>Women</h3>
+            <h3>About</h3>
+            <h3>Contact</h3>
+          </div>
+          <img src="images/logo.svg" />
+          <div class="row">
+            <p>Collections</p>
+            <p>Men</p>
+            <p>Women</p>
+            <p>About</p>
+            <p>Contact</p>
+          </div>
+        </div>
+        <div class="right-head">
+          <img src="images/icon-cart.svg" class="cart" />
+          <img src="images/image-avatar.png" class="ava" />
+          <div class="cartPrice">
+            <h3>Cart</h3>
+            <div class="thingBuy">
+              <img src="images/image-product-1-thumbnail.jpg" />
+              <div class="column">
+                <p>Fall Limited Edition Sneakers</p>
+                <div class="o">
+                  <p>$125 x <span class="numAdded"></span></p>
+                  <p class="resultMoney"></p>
+                </div>
+              </div>
+            </div>
+            <p class="check">Checkout</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="left">
+          <img src="images/image-product-1.jpg" class="mainImg" />
+          <div class="thumb">
+            <img src="images/image-product-1-thumbnail.jpg" />
+            <img src="images/image-product-2-thumbnail.jpg" />
+            <img src="images/image-product-3-thumbnail.jpg" />
+            <img src="images/image-product-4-thumbnail.jpg" />
+          </div>
+        </div>
+        <div class="right">
+          <span class="sneakers">SNEAKER COMPANY</span>
+          <h1 class="h1">
+            Fall Limited Edition<br />
+            Sneakers
+          </h1>
+          <p class="info">
+            These low-profile sneakers are your perfect casual wear<br />
+            companion. Featuring a durable rubber outer sole, they’ll<br />
+            withstand everything the weather can offer.
+          </p>
+          <div class="salePrice">
+            <h1>$125.00</h1>
+            <p>50%</p>
+          </div>
+          <span class="origPrice">$250.00</span>
+          <div class="inrow">
+            <div class="addNumber">
+              <p class="minus">-</p>
+              <p class="number">0</p>
+              <p class="plus">+</p>
+            </div>
+            <div class="addTocart">
+              <img src="images/icon-cart.svg" />Add to cart
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const avaTarka = document.querySelector(".ava");
+      const cartPrice = document.querySelector(".cartPrice");
+      avaTarka.addEventListener("click", function () {
+        cartPrice.classList.toggle("active");
+      });
+
+      const minus = document.querySelector(".minus");
+      const plus = document.querySelector(".plus");
+      const number = document.querySelector(".number");
+
+      minus.addEventListener("click", function () {
+        number.textContent = parseInt(number.textContent) - 1;
+      });
+      plus.addEventListener("click", function () {
+        number.textContent = parseInt(number.textContent) + 1;
+      });
+
+      const addTocart = document.querySelector(".addTocart");
+      const numAdded = document.querySelector(".numAdded");
+      const resultMoney = document.querySelector(".resultMoney");
+      addTocart.addEventListener("click", function () {
+        numAdded.textContent = number.textContent;
+        resultMoney.textContent = `$${parseInt(numAdded.textContent) * 125}`;
+      });
+
+      const burger = document.querySelector(".burger");
+      const swimMain = document.querySelector(".swim-main");
+      const overlay = document.querySelector(".overlay");
+
+      burger.addEventListener("click", function () {
+        swimMain.classList.add("active");
+        overlay.classList.add("active");
+      });
+      overlay.addEventListener("click", function () {
+        swimMain.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+    </script>
+  </body>
+</html>
